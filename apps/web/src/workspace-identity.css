@@ -1,0 +1,44 @@
+/* Institutional screen identity only; login, business logic and printable forms are untouched. */
+@media screen {
+  [data-assessment-workspace] { color:#0b2155; }
+  [data-assessment-canvas] { position:relative;isolation:isolate;min-height:100vh;background:#f3f8ff; }
+  [data-assessment-canvas]::before {
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:url('./assets/institutional-watermark.png') left top / cover no-repeat;
+    opacity:.60;filter:saturate(1.08) contrast(.98);
+  }
+  [data-assessment-sidebar] { background:linear-gradient(165deg,#163c8e,#123181 75%,#102a70);border-right:1px solid #123173;padding:20px 14px; }
+  [data-assessment-sidebar] nav a { min-height:48px;color:#fff;font-size:15px;line-height:1.35; }
+  [data-assessment-sidebar] nav a:hover { background:#ffffff19; }
+  [data-assessment-sidebar] nav a[aria-current="page"] { background:#2162df;color:#fff;box-shadow:0 4px 12px #071e5440; }
+  [data-assessment-sidebar] nav svg { width:24px;height:24px;flex-shrink:0;color:#fff; }
+  [data-assessment-canvas] > nav.assessment-top-navigation { position:sticky;top:12px;z-index:15;background:transparent; }
+  [data-assessment-canvas] > nav :is(button,a) { border:1px solid #122a79;border-radius:8px;color:#0b215f;background:#ffffffdd;backdrop-filter:blur(6px);box-shadow:0 1px 3px #12356a12; }
+  [data-assessment-canvas] > header { display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;text-align:right;min-height:150px;gap:12px;margin-bottom:20px;padding-top:8px; }
+  [data-assessment-canvas] > header > div { max-width:100%; }
+  [data-assessment-canvas] > header h1 { color:#07184f;font-size:clamp(1.5rem,2.5vw,2.65rem);line-height:1.15;overflow-wrap:anywhere; }
+  [data-assessment-canvas] > header p { margin-left:auto;color:#354665; }
+  [data-assessment-canvas] .card { background:#fff;color:#0b2155;border-color:#d0deef;box-shadow:0 4px 14px #12356a20;min-width:0;overflow-wrap:anywhere; }
+  [data-assessment-canvas] .card :is(.text-white\/65,.text-black\/50) { color:#526482; }
+  [data-assessment-canvas] :is(table,input,select,textarea) { background-color:#fff;color:#000; }
+  [data-assessment-canvas] :is(button,a,input,select,textarea):focus-visible { outline:2px solid #2162df;outline-offset:2px; }
+  @media(min-width:768px) {
+    [data-assessment-canvas]::before { left:260px; }
+    [data-assessment-canvas] > header > div { max-width:calc(100% - 290px); }
+    [data-assessment-canvas] > header > .eyebrow { max-width:100%; }
+  }
+  @media(max-width:767px) {
+    [data-assessment-canvas]::before { opacity:.35;background-position:center; }
+    [data-assessment-canvas] > header { min-height:0;padding-top:12px; }
+    [data-assessment-canvas] > nav :is(button,a) { font-size:13px;padding:8px 10px; }
+  }
+  @media(prefers-reduced-transparency:reduce) {
+    [data-assessment-canvas]::before { opacity:.16; }
+    [data-assessment-canvas] > nav :is(button,a) { background:#fff;backdrop-filter:none; }
+  }
+}
+@media print {
+  [data-assessment-canvas]::before { display:none!important; }
+  [data-assessment-sidebar],.assessment-top-navigation,.assessment-mobile-menu { display:none!important; }
+  [data-assessment-canvas] { margin:0!important;background:#fff!important; }
+}
