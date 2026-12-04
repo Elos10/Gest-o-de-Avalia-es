@@ -25,7 +25,9 @@ export async function buildApp(){
   app.log.error(error);
   const status=(error as {statusCode?:number}).statusCode??400;
   const publicMessage=publicErrorMessage(error.message);
-  reply.code(status).send({message:config.NODE_ENV==='production'||publicMessage!=='Não foi possível concluir a operação.'?publicMessage:error.message});
+  // Unexpected database/driver errors must never expose schema or SQL to clients,
+  // including deployments where NODE_ENV was not explicitly configured.
+  reply.code(status).send({message:publicMessage});
  });
  return app;
 }
