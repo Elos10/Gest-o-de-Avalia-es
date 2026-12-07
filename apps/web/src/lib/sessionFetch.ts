@@ -7,6 +7,7 @@ export function createSessionFetch({getSession,refreshSession,fetcher=fetch}:Dep
  return async(path:string,init?:RequestInit)=>{
   const session=await getSession();
   const send=(token?:string)=>{
+   (globalThis as typeof globalThis & {SEMED_IDLE_LOCK?:{assertActive:()=>void}}).SEMED_IDLE_LOCK?.assertActive();
    const headers=new Headers(init?.headers);
    if(token)headers.set('Authorization',`Bearer ${token}`);else headers.delete('Authorization');
    return fetcher(path,{...init,headers});

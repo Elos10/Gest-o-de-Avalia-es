@@ -18,7 +18,7 @@ describe('assessment institutional identity',()=>{
  it('keeps portal controls at the top, mobile menu accessible and standalone logout unchanged',()=>{
   const shell=read('apps/web/src/components/Shell.tsx');
   expect(shell).toContain('aria-label="Navegação do sistema"');expect(shell).toContain("onClick={()=>navigate('/')}");
-  expect(shell).toContain('portalMenu&&<a href="/"');expect(shell).toContain('!portalMenu&&<button');
+  expect(shell).toContain('portalMenu&&<a href="/?select=1"');expect(shell).toContain('!portalMenu&&<button');
   expect(shell).toContain("aria-label={open?'Fechar menu':'Abrir menu'}");
   expect(shell).toContain('<Outlet/>');
  });
