@@ -1,4 +1,5 @@
 import React from 'react';import ReactDOM from 'react-dom/client';import App from './App';import './index.css';import './workspace-identity.css';
+import './mobile-workspace.css';
 import {supabase} from './lib/supabase';
 if(location.hostname==='semed-integrado.vercel.app'){
  const lockModule='/portal-idle-lock.js';
