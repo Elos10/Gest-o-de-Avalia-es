@@ -1,3 +1,4 @@
+.assessment-menu-backdrop{display:none}
 @media screen and (max-width:1023px){
  [data-assessment-canvas]{margin-left:0!important;padding:16px!important}
  [data-assessment-canvas]::before{left:0;background-position:right top;opacity:.16}
